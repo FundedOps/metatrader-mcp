@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.fundedops/metatrader",
+  "title": "FundedOps MetaTrader MCP Server",
+  "description": "Hosted MCP server for MT4 and MT5: read accounts, positions, history and quotes, and place trades.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.fundedops.com/metatrader-mcp-server",
+  "repository": {
+    "url": "https://github.com/fundedops/metatrader-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.fundedops.com/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://www.fundedops.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.fundedops.com/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your FundedOps API key. A Read Only key sees only the read tools.",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Your FundedOps API key, created on the API Keys page at https://api.fundedops.com",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "fo_live_..."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
