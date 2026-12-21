@@ -22,7 +22,7 @@ Send a FundedOps API key in the same header as the REST API:
 Authorization: Bearer fo_live_...
 ```
 
-Create a key on the [API Keys](https://api.fundedops.com/keys) page. There is no OAuth.
+Create a key on the [API Keys](https://api.fundedops.com/keys) page. A [FundedOps Connect](https://www.fundedops.com/metatrader-oauth) app sends an access token instead: see [Connect tokens](#connect-tokens).
 
 - A missing, invalid or expired key gets the same `401` as the REST API.
 - The whole API is HTTPS only. A request over plain `http://` is refused with `403`.
@@ -178,11 +178,20 @@ Every public Data API operation is a tool. The name is the operation title in sn
 - Keep the key in an environment variable, not in a file you commit or a prompt.
 - Your broker password is not in the config: you connect an account once with an API call or the SDK. If you ask an AI app to connect an account, its login, password and server go to that AI provider and can stay in your chat history.
 
+## Connect tokens
+
+A [FundedOps Connect](https://www.fundedops.com/docs/connect) app can call the MCP server with an access token instead of an API key:
+
+- Read token: `Authorization: Bearer fo_at_...`. The app sees the read tools, on the accounts of its grant.
+- Trade token: `Authorization: DPoP fo_at_...`, with a fresh DPoP proof in the `DPoP` header of every `POST`. The proof's `htm` is `POST` and its `htu` is `https://api.fundedops.com/v1/mcp`. The app sees the read tools and the seven trading tools.
+
+The account lifecycle tools, billing and the `/v1/connect` endpoints are not tools for a Connect token. A call to a tool the token cannot use returns `Tool '...' is not available to this access token.` Requests spend from the grant's and the app's [rate limits](https://www.fundedops.com/docs/errors).
+
 ## Not offered
 
 - Streaming over MCP. Use the [WebSocket stream](https://www.fundedops.com/docs/websockets).
 - Browser-based MCP clients. An API key is a server-side secret and must not be put in a web page.
-- Sign-in connectors for claude.ai and ChatGPT on the web, which need OAuth instead of an API key.
+- Sign-in connectors for claude.ai and ChatGPT on the web, which need OAuth instead of an API key. ChatGPT works through the OpenAI API with the headers shown above.
 
 ## Pricing
 
@@ -195,6 +204,7 @@ The MCP server costs nothing extra. You pay for connected accounts, not for call
 - [API Reference](https://www.fundedops.com/docs/reference)
 - [API Pricing](https://www.fundedops.com/pricing#data-api)
 - [API Keys](https://api.fundedops.com/keys)
+- [FundedOps Connect](https://www.fundedops.com/metatrader-oauth)
 - [Status](https://status.fundedops.com)
 - Support: support@fundedops.com
 
