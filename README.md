@@ -1,6 +1,6 @@
 # FundedOps MetaTrader MCP Server
 
-The FundedOps MetaTrader MCP server is a hosted Model Context Protocol server that lets an AI app read, trade and manage your MT4 and MT5 accounts through one URL and an API key, with no MetaTrader app or Windows machine to run yourself. FundedOps runs the server and the connection to your broker. Your AI app can run on Mac, Linux or Windows.
+The FundedOps MetaTrader MCP server is a hosted Model Context Protocol server. It lets an AI app read, trade and manage your MT4 and MT5 accounts through one URL and an API key. You do not run a MetaTrader app or a Windows machine: FundedOps runs the server and the connection to your broker. Your AI app can run on Mac, Linux or Windows.
 
 It works with Claude Code, Cursor, VS Code, the OpenAI Responses API and the Anthropic Messages API, and with other apps that connect to a remote MCP server with an API key in a header.
 
